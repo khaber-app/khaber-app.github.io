@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خابر – دليل أصحاب المهن في النقب</title>
+<meta property="og:title" content="خابر – خابر صنايعي شاطر؟ هني بتلاقيه">
+<meta property="og:description" content="أصحاب المهن في النقب، أرقامهم وصفحاتهم بمكان واحد.">
+<meta property="og:image" content="https://khaber-app.github.io/store/feature-graphic.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/store/icon-512.png">
+<style>
+:root{--bg:#F7F2E8;--card:#fff;--hero:#173B36;--brass:#C8A66A;--ink:#1C2422;--muted:#5C6865;--line:#E4DACA;--wa:#1F8A5B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+header{background:var(--hero);color:#F3EBDD;padding:22px 16px 56px;text-align:center}
+header .logo{font-size:30px;font-weight:800;letter-spacing:.5px}
+header .tag{color:var(--brass);font-size:15px;margin-top:2px}
+main{max-width:480px;margin:-40px auto 0;padding:0 16px 32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 24px rgba(23,59,54,.08)}
+.top{display:flex;gap:14px;align-items:center}
+.av{width:76px;height:76px;border-radius:24px;background:#EFE6D6;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--hero)}
+h1{font-size:21px;margin:0}
+.spec{color:var(--muted);font-size:15px}
+.loc{color:var(--muted);font-size:14px;margin-top:12px}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.call{background:var(--hero);color:#fff}.wa{background:var(--wa);color:#fff}
+.app{margin-top:16px;text-align:center}
+.app p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.open{background:var(--brass);color:var(--hero)}
+.stores{display:flex;gap:10px;margin-top:10px}
+.store{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:14px;text-align:center}
+.store.off{color:var(--muted)}
+.msg{text-align:center;color:var(--muted);padding:30px 0}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="logo" id="logo">خابر</div><div class="tag" id="tag">خابر صنايعي شاطر؟ هني بتلاقيه</div></header>
+<main>
+  <div class="card" id="card"><div class="msg" id="msg">…</div></div>
+  <div class="card app">
+    <p id="appTxt">لقيت صاحب المهنة على خابر. نزّل التطبيق وشوف كل الصنايعية بمنطقتك.</p>
+    <a class="btn open" id="openApp" href="#">افتح في تطبيق خابر</a>
+    <div class="stores">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.khaber.negev" id="gp">Google Play</a>
+      <span class="store off" id="ios">iPhone – قريباً</span>
+    </div>
+  </div>
+  <footer><a href="/privacy.html" id="priv">سياسة الخصوصية</a></footer>
+</main>
+<script>
+(function(){
+  var SB='https://ubvmzwnumlqeoiayjgiv.supabase.co', KEY='sb_publishable_q1lsQlw_HXSl3NKiueHN_g_7z_Kr2b1';
+  var q=new URLSearchParams(location.search), id=q.get('id')||'', he=q.get('l')==='he';
+  var T=he?{tag:'מכיר בעל מקצוע טוב? כאן תמצא אותו',app:'מצאתם את בעל המקצוע בח׳אבר. הורידו את האפליקציה וגלו את כל בעלי המקצוע באזור שלכם.',open:'פתיחה באפליקציית ח׳אבר',ios:'iPhone – בקרוב',call:'חיוג',wa:'וואטסאפ',nf:'לא מצאנו את בעל המקצוע הזה',err:'לא ניתן לטעון. בדקו את החיבור לאינטרנט.',priv:'מדיניות פרטיות',hi:'היי {x}, מצאתי את המספר שלך בח׳אבר.'}
+               :{tag:'خابر صنايعي شاطر؟ هني بتلاقيه',app:'لقيت صاحب المهنة على خابر. نزّل التطبيق وشوف كل الصنايعية بمنطقتك.',open:'افتح في تطبيق خابر',ios:'iPhone – قريباً',call:'اتصال',wa:'واتساب',nf:'لم نجد صاحب المهنة هذا',err:'تعذّر التحميل. تأكد من اتصالك بالإنترنت.',priv:'سياسة الخصوصية',hi:'مرحباً {x}، وجدت رقمك على خابر.'};
+  var TOWN={'رهط':'רהט','اللقية':'לקיה','حورة':'חורה','تل السبع':'תל שבע','كسيفة':'כסייפה','عرعرة النقب':'ערערה בנגב','شقيب السلام':'שגב שלום','بئر السبع':'באר שבע','أم بطين':'אום בטין','مولادة':'מולדה','ترابين الصانع':'תראבין א-צאנע','السيد':'א-סייד','أبو قرينات':'אבו קרינאת','أبو قويدر':'אבו קוידר','الفرعة':'אל-פורעה','الزرنوق':'א-זרנוג','قصر السر':'קסר א-סר','أبو تلول':'אבו תלול','وادي النعم':'ואדי אל-נעם','كحلة':'כחלה','مكحول':'מכחול','بير هداج':'ביר הדאג׳'};
+  if(he){document.documentElement.lang='he';document.getElementById('logo').textContent='ח׳אבר';}
+  document.getElementById('tag').textContent=T.tag;document.getElementById('appTxt').textContent=T.app;
+  document.getElementById('openApp').textContent=T.open;document.getElementById('ios').textContent=T.ios;document.getElementById('priv').textContent=T.priv;
+  document.getElementById('openApp').href='khaber://pro/'+encodeURIComponent(id);
+  var msg=document.getElementById('msg'), card=document.getElementById('card');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function wa(n){n=String(n||'').replace(/\D/g,'');if(n.indexOf('0')===0)n='972'+n.slice(1);return n;}
+  var did='web-'+Math.random().toString(36).slice(2,12);
+  function log(kind){try{fetch(SB+'/rest/v1/contact_events',{method:'POST',keepalive:true,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({pro_id:id,kind:kind,device_id:did})});}catch(e){}}
+  if(!/^[0-9a-f-]{36}$/i.test(id)){msg.textContent=T.nf;return;}
+  fetch(SB+'/rest/v1/pros?select=id,name,specialty,town,hood,phone,whatsapp,photo_url,he&id=eq.'+id,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
+  .then(function(r){if(!r.ok)throw 0;return r.json();})
+  .then(function(rows){
+    var p=rows&&rows[0]; if(!p){msg.textContent=T.nf;return;}
+    var h=(he&&p.he)||{}; var name=h.name||p.name, spec=h.specialty||p.specialty||'', hood=h.hood||p.hood||'';
+    var town=he?(TOWN[p.town]||p.town):p.town;
+    document.title=name+' – '+(he?'ח׳אבר':'خابر');
+    card.innerHTML='';
+    var top=el('div','top'), av;
+    if(p.photo_url){av=el('img','av');av.src=p.photo_url;av.alt='';}else{av=el('div','av',name.replace(/^(د\.|ד״ר)\s*/,'').charAt(0));}
+    var info=el('div');info.appendChild(el('h1',null,name));if(spec)info.appendChild(el('div','spec',spec));
+    top.appendChild(av);top.appendChild(info);card.appendChild(top);
+    card.appendChild(el('div','loc','📍 '+town+(hood?' – '+hood:'')));
+    var b=el('div','btns');
+    var c=el('a','btn call','📞 '+T.call);c.href='tel:'+p.phone;c.onclick=function(){log('call');};
+    var w=el('a','btn wa','💬 '+T.wa);w.href='https://wa.me/'+wa(p.whatsapp||p.phone)+'?text='+encodeURIComponent(T.hi.replace('{x}',name));w.onclick=function(){log('whatsapp');};
+    b.appendChild(c);b.appendChild(w);card.appendChild(b);
+    log('view');
+  }).catch(function(){msg.textContent=T.err;});
+})();
+</script>
+</body>
+</html>
