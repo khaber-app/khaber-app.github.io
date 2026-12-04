@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>خابر – كلمة سر المدير</title>
+<style>
+body{margin:0;background:#F7F2E8;color:#1C2422;font-family:system-ui,-apple-system,Tahoma,sans-serif}
+header{background:#173B36;color:#F3EBDD;text-align:center;padding:22px;font-size:26px;font-weight:800}
+main{max-width:420px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #E4DACA;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+label{font-weight:600;font-size:14px}
+input{font-size:16px;padding:12px;border:1px solid #E4DACA;border-radius:12px;width:100%;box-sizing:border-box}
+button{background:#173B36;color:#fff;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5}
+.msg{font-size:14px;color:#5C6865}.err{color:#B3261E}.ok{color:#1F8A5B}
+</style>
+</head>
+<body>
+<header>خابر</header>
+<main><div class="card" id="box"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var sb = supabase.createClient('https://ubvmzwnumlqeoiayjgiv.supabase.co', 'sb_publishable_q1lsQlw_HXSl3NKiueHN_g_7z_Kr2b1', { auth: { detectSessionInUrl: true, persistSession: false } });
+var box = document.getElementById('box');
+function sendForm(){
+  box.innerHTML = '<b>تغيير كلمة سر لوحة المدير</b><div class="msg">اكتب إيميل المدير، وبيوصلك رابط على الإيميل لتغيير كلمة السر.</div><label>الإيميل</label><input id="em" type="email" autocomplete="email" dir="ltr"><button id="go">أرسل الرابط</button><div id="m" class="msg"></div>';
+  document.getElementById('go').onclick = async function(){
+    var b=this; b.disabled=true; var m=document.getElementById('m');
+    var r = await sb.auth.resetPasswordForEmail(document.getElementById('em').value.trim(), { redirectTo: location.origin + '/reset.html' });
+    if (r.error) { m.className='msg err'; m.textContent='ما انرسل: ' + r.error.message; b.disabled=false; }
+    else { m.className='msg ok'; m.textContent='انرسل. افتح الإيميل واضغط الرابط من نفس الجهاز.'; }
+  };
+}
+function setForm(){
+  box.innerHTML = '<b>كلمة سر جديدة</b><label>كلمة السر الجديدة</label><input id="p1" type="password" autocomplete="new-password" dir="ltr"><label>أعد كتابتها</label><input id="p2" type="password" autocomplete="new-password" dir="ltr"><button id="go">احفظ</button><div id="m" class="msg"></div>';
+  document.getElementById('go').onclick = async function(){
+    var m=document.getElementById('m'), a=document.getElementById('p1').value, c=document.getElementById('p2').value;
+    if (a.length < 8) { m.className='msg err'; m.textContent='لازم 8 حروف أو أكثر.'; return; }
+    if (a !== c) { m.className='msg err'; m.textContent='الكلمتين مو نفس الشي.'; return; }
+    this.disabled=true;
+    var r = await sb.auth.updateUser({ password: a });
+    if (r.error) { m.className='msg err'; m.textContent='ما انحفظت: ' + r.error.message; this.disabled=false; }
+    else { box.innerHTML = '<b class="ok">تم ✓</b><div class="msg">ادخل لوحة المدير بالتطبيق بالإيميل وكلمة السر الجديدة.</div>'; sb.auth.signOut(); }
+  };
+}
+var isRecovery = /type=recovery/.test(location.hash) || /code=/.test(location.search);
+sb.auth.onAuthStateChange(function(ev){ if (ev === 'PASSWORD_RECOVERY') setForm(); });
+if (isRecovery) { box.innerHTML='<div class="msg">…</div>'; setTimeout(function(){ sb.auth.getSession().then(function(s){ if (s.data.session) setForm(); else { sendForm(); var m=document.getElementById('m'); m.className='msg err'; m.textContent='الرابط انتهى أو انستخدم. أرسل رابط جديد.'; } }); }, 1200); }
+else sendForm();
+</script>
+</body>
+</html>
