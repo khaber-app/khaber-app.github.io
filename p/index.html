@@ -15,6 +15,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
 header{background:var(--hero);color:#F3EBDD;padding:22px 16px 56px;text-align:center}
 header .logo{font-size:30px;font-weight:800;letter-spacing:.5px}
+header .logo small{font-size:14px;font-weight:600;opacity:.75;margin-inline-start:6px}
 header .tag{color:var(--brass);font-size:15px;margin-top:2px}
 main{max-width:480px;margin:-40px auto 0;padding:0 16px 32px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 24px rgba(23,59,54,.08)}
@@ -55,10 +56,10 @@ footer a{color:var(--muted)}
 (function(){
   var SB='https://ubvmzwnumlqeoiayjgiv.supabase.co', KEY='sb_publishable_q1lsQlw_HXSl3NKiueHN_g_7z_Kr2b1';
   var q=new URLSearchParams(location.search), id=q.get('id')||'', he=q.get('l')==='he';
-  var T=he?{tag:'מכיר בעל מקצוע טוב? כאן תמצא אותו',app:'מצאתם את בעל המקצוע בח׳אבר. הורידו את האפליקציה וגלו את כל בעלי המקצוע באזור שלכם.',open:'פתיחה באפליקציית ח׳אבר',ios:'App Store',call:'חיוג',wa:'וואטסאפ',nf:'לא מצאנו את בעל המקצוע הזה',err:'לא ניתן לטעון. בדקו את החיבור לאינטרנט.',priv:'מדיניות פרטיות',hi:'היי {x}, מצאתי את המספר שלך בח׳אבר.'}
+  var T=he?{tag:'מכיר בעל מקצוע טוב? כאן תמצא אותו',app:'מצאתם את בעל המקצוע במכיר. הורידו את האפליקציה וגלו את כל בעלי המקצוע באזור שלכם.',open:'פתיחה באפליקציית מכיר',ios:'App Store',call:'חיוג',wa:'וואטסאפ',nf:'לא מצאנו את בעל המקצוע הזה',err:'לא ניתן לטעון. בדקו את החיבור לאינטרנט.',priv:'מדיניות פרטיות',hi:'היי {x}, מצאתי את המספר שלך בח׳אבר.'}
                :{tag:'خابر صنايعي شاطر؟ هني بتلاقيه',app:'وجدت صاحب المهنة على خابر. حمّل التطبيق وتصفّح أصحاب المهن في منطقتك.',open:'افتح في تطبيق خابر',ios:'App Store',call:'اتصال',wa:'واتساب',nf:'لم نجد صاحب المهنة هذا',err:'تعذّر التحميل. تأكد من اتصالك بالإنترنت.',priv:'سياسة الخصوصية',hi:'مرحباً {x}، وجدت رقمك على خابر.'};
   var TOWN={'رهط':'רהט','اللقية':'לקיה','حورة':'חורה','تل السبع':'תל שבע','كسيفة':'כסייפה','عرعرة النقب':'ערערה בנגב','شقيب السلام':'שגב שלום','بئر السبع':'באר שבע','أم بطين':'אום בטין','مولادة':'מולדה','ترابين الصانع':'תראבין א-צאנע','السيد':'א-סייד','أبو قرينات':'אבו קרינאת','أبو قويدر':'אבו קוידר','الفرعة':'אל-פורעה','الزرنوق':'א-זרנוג','قصر السر':'קסר א-סר','أبو تلول':'אבו תלול','وادي النعم':'ואדי אל-נעם','كحلة':'כחלה','مكحول':'מכחול','بير هداج':'ביר הדאג׳'};
-  if(he){document.documentElement.lang='he';document.getElementById('logo').textContent='ח׳אבר';}
+  if(he){document.documentElement.lang='he';var lg=document.getElementById('logo');lg.textContent='מכיר';var sm=document.createElement('small');sm.textContent='ח׳אבר';lg.appendChild(sm);}
   document.getElementById('tag').textContent=T.tag;document.getElementById('appTxt').textContent=T.app;
   document.getElementById('openApp').textContent=T.open;document.getElementById('ios').textContent=T.ios;document.getElementById('priv').textContent=T.priv;
   document.getElementById('openApp').href='khaber://pro/'+encodeURIComponent(id);
@@ -74,7 +75,7 @@ footer a{color:var(--muted)}
     var p=rows&&rows[0]; if(!p){msg.textContent=T.nf;return;}
     var h=(he&&p.he)||{}; var name=h.name||p.name, spec=h.specialty||p.specialty||'', hood=h.hood||p.hood||'';
     var town=he?(TOWN[p.town]||p.town):p.town;
-    document.title=name+' – '+(he?'ח׳אבר':'خابر');
+    document.title=name+' – '+(he?'מכיר':'خابر');
     card.innerHTML='';
     var top=el('div','top'), av;
     if(p.photo_url){av=el('img','av');av.src=p.photo_url;av.alt='';}else{av=el('div','av',name.replace(/^(د\.|ד״ר)\s*/,'').charAt(0));}
